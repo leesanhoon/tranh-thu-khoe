@@ -174,7 +174,7 @@
     }
     L.push('END:VCALENDAR');
     const blob = new Blob([L.join('\r\n')], { type: 'text/calendar' });
-    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'tranh-thu-khoe-' + todayKey() + '.ics';
+    const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'suc-khoe-' + todayKey() + '.ics';
     document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
 

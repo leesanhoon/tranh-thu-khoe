@@ -18,7 +18,7 @@
     const dots = `<div class="steps">${[0, 1, 2, 3].map(i => `<i class="${i <= step ? 'on' : ''}"></i>`).join('')}</div>`;
     const nav = (back, next) => `<div class="row" style="margin-top:18px">${back ? '<button class="btn-ghost" data-a="back">← Quay lại</button>' : ''}<button class="grow" data-a="next">${next}</button></div>`;
     if (step === 0) return `${dots}
-      <h1>Tranh Thủ Khoẻ</h1>
+      <h1>Sức Khoẻ</h1>
       <p class="mute">Bạn không thiếu thời gian, chỉ chưa biết chen việc vận động vào đâu. Cho app biết lịch thường ngày, app sẽ tự tìm khoảng trống và gợi ý bài tập 5–15 phút vừa khít.</p>
       <h2>Lịch thường ngày của bạn giống mẫu nào nhất?</h2>
       <div class="choices">${Object.entries(E.PRESETS).map(([k, p]) => radio('preset', k, D.preset, '🗓️', p.name, p.work.length ? p.work.length + ' ngày làm/tuần' : 'Không có giờ làm cố định')).join('')}</div>
@@ -139,7 +139,7 @@
     if (n != null) items.push({ t: n + 0.15, h: `<div class="tl-now"><span>${E.fmt(n)}</span></div>` });
     items.sort((a, b) => a.t - b.t);
     const ov = pr.overrides[sel];
-    return `<div class="row"><div class="grow"><p class="mute small" style="margin:0">${pr.name ? 'Chào ' + esc(pr.name) + ' 👋' : 'Tranh Thủ Khoẻ'}</p><h1>${dayLabel(sel)}</h1></div></div>
+    return `<div class="row"><div class="grow"><p class="mute small" style="margin:0">${pr.name ? 'Chào ' + esc(pr.name) + ' 👋' : 'Sức Khoẻ'}</p><h1>${dayLabel(sel)}</h1></div></div>
       <div class="daybar">${bar}</div>
       <div class="card hero"><div class="row"><div class="ring" style="--p:${pct}"><b>${pct}%</b></div><div class="grow">
         <h2>${done >= pr.targetMin ? 'Đạt mục tiêu rồi! 🎉' : `Đã tập ${done}/${pr.targetMin} phút`}</h2>
@@ -274,7 +274,7 @@
         <button class="btn-ghost btn-block" data-a="ics">Tải lịch tập 7 ngày (.ics)</button></div>
       <div class="card"><h2 class="h3">Dữ liệu</h2><p class="small mute">Mọi thứ chỉ lưu trên máy này, không gửi đi đâu. Đổi máy hoặc xoá dữ liệu trình duyệt sẽ mất.</p>
         <div class="row"><a class="btn btn-ghost grow" href="#/bat-dau" data-a="redo">Làm lại từ đầu</a><button class="btn-danger" data-a="reset">Xoá hết</button></div></div>
-      <p class="small mute" style="text-align:center">Tranh Thủ Khoẻ · lấy ý tưởng từ BFit</p>`;
+      <p class="small mute" style="text-align:center">Sức Khoẻ · lấy ý tưởng từ BFit</p>`;
   };
   routes['cai-dat'].after = () => {
     const app = $('#app'), pr = PR();

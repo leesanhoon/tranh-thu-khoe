@@ -1,4 +1,4 @@
-# Tranh Thủ Khoẻ
+# Sức Khoẻ
 
 Web app (mở trên điện thoại) lấy ý tưởng từ BFit: nhập lịch thường ngày (giờ làm, ca, ăn, đưa đón…), app tự tìm khoảng trống và gợi ý buổi tập 5–15 phút vừa khít, có màn tập đếm giờ từng bài.
 
