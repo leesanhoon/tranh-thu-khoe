@@ -18,6 +18,18 @@
     reset() { localStorage.removeItem(KEY); this.load(); }
   };
   Store.load();
+  // Nhận dữ liệu chuyển từ địa chỉ cũ (tranhthu.tanninh.id.vn) qua #nhan=<base64>
+  (function importFromOldDomain() {
+    const m = location.hash.match(/^#nhan=([^&]+)(?:&to=(.*))?$/); if (!m) return;
+    let ok = false;
+    try {
+      const data = JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));
+      const mine = Store.s, theirs = Object.keys(data.log || {}).length;
+      if (data && data.v === 1 && (!mine.onboarded || Object.keys(mine.log || {}).length < theirs)) { Store.s = data; Store.save(); ok = true; }
+    } catch (e) { }
+    history.replaceState(null, '', location.pathname + location.search + (m[2] ? decodeURIComponent(m[2]) : ''));
+    if (ok) setTimeout(() => toast('Đã chuyển lịch và lịch sử tập từ địa chỉ cũ ✓', 4000), 600);
+  })();
 
   function defaultProfile(preset) {
     return { name: '', preset: preset || 'hanh-chinh', week: E.presetWeek(preset || 'hanh-chinh'), overrides: {}, targetMin: 20, maxSessions: 3,
@@ -168,7 +180,7 @@
       for (const x of p.sessions.filter(x => x.type !== 'micro')) {
         const d = E.parseKey(k); d.setMinutes(axis(p, x.start)); const e = new Date(d.getTime() + x.dur * 60000);
         L.push('BEGIN:VEVENT', 'UID:' + x.id + '@tranhthu', 'DTSTAMP:' + now, 'DTSTART:' + stamp(d), 'DTEND:' + stamp(e),
-          'SUMMARY:🏃 ' + x.title + ' (' + x.dur + ' phút)', 'DESCRIPTION:Mở https://tranhthu.tanninh.id.vn để tập theo hướng dẫn.',
+          'SUMMARY:🏃 ' + x.title + ' (' + x.dur + ' phút)', 'DESCRIPTION:Mở https://suckhoe.tanninh.id.vn để tập theo hướng dẫn.',
           'BEGIN:VALARM', 'ACTION:DISPLAY', 'DESCRIPTION:Tới giờ vận động', 'TRIGGER:-PT0M', 'END:VALARM', 'END:VEVENT');
       }
     }
