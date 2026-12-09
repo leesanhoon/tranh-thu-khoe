@@ -18,3 +18,10 @@ Web app (mở trên điện thoại) lấy ý tưởng từ BFit: nhập lịch 
 node test/engine.test.cjs
 PW_CORE=<playwright-core> CHROME=<chromium> node test/e2e.cjs http://127.0.0.1:8110/ <thư mục ảnh>
 ```
+
+## App Android
+- Bọc chính thư mục `site/` bằng Capacitor (`android/`, `capacitor.config.json`). Phần riêng của app ở `site/native.js`: thông báo nhắc giờ của máy (đặt trước 7 ngày, tự đặt lại khi sửa lịch/đánh dấu xong), bấm thông báo mở đúng buổi, nút Back.
+- Phát hành: tăng `version` + `versionCode` trong `package.json`, cập nhật `site/version.json`, rồi `git tag app-v<version> && git push --tags`. GitHub Actions (`.github/workflows/android.yml`) build APK đã ký và đưa lên Release.
+- Khoá ký: `.secrets/suckhoe.p12` + `.secrets/keystore-password` (không commit; bản sao ở GitHub secrets KEYSTORE_B64/KEYSTORE_PASSWORD). Mất khoá thì bản mới không cài đè được.
+- Trang tải: https://tranhthu.tanninh.id.vn/tai-app/
+- Test phần app (Capacitor giả): `node test/native-mock.cjs <base>`
