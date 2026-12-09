@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tranh Thủ Khoẻ – tập ngắn chen vào lịch bận</title>
+<meta name="description" content="Nhập lịch làm việc, app tự tìm khoảng trống và gợi ý bài tập 5–15 phút.">
+<meta name="theme-color" content="#0f766e">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preload" href="fonts/be-vietnam-pro-vietnamese-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<script>if(location.protocol==='http:'&&location.hostname==='tranhthu.tanninh.id.vn')location.replace('https://'+location.host+location.pathname+location.search+location.hash)</script>
+<link rel="stylesheet" href="fonts.css?v=1">
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<div id="app"></div>
+<nav class="tabs" id="tabs" hidden>
+  <a href="#/hom-nay" data-t="hom-nay"><span>☀️</span>Hôm nay</a>
+  <a href="#/lich" data-t="lich"><span>🗓️</span>Lịch của tôi</a>
+  <a href="#/tien-do" data-t="tien-do"><span>📈</span>Tiến độ</a>
+  <a href="#/cai-dat" data-t="cai-dat"><span>⚙️</span>Cài đặt</a>
+</nav>
+<div id="toast" class="toast" hidden></div>
+<script src="exercises.js?v=1"></script>
+<script src="engine.js?v=1"></script>
+<script src="app.js?v=1"></script>
+<script src="views.js?v=1"></script>
+</body>
+</html>
