@@ -2,6 +2,7 @@
 (function () {
   const { Store, E, EX, $, esc, DOW, DOW_FULL, defaultProfile, todayKey, addDays, nowOnAxis, axis, dayLabel, planFor, routine, mmss, toast, openPlayer, mark, icsFor, routes, render, stepInfo } = window.A;
   const S = () => Store.s, PR = () => Store.s.profile;
+  const NATIVE = window.NATIVE || { isNative: false };
   const GOALS = { khoe: ['💪', 'Khoẻ hơn, đỡ mệt', 'Cân bằng tay, chân, bụng'], 'giam-can': ['🔥', 'Giảm cân', 'Nhiều bài toàn thân, tim đập nhanh'], lung: ['🧍', 'Đỡ đau mỏi lưng, vai gáy', 'Ưu tiên lưng, bụng, giãn cơ'], 'deo-dai': ['🫀', 'Dẻo dai, bền sức', 'Toàn thân, nhịp đều'] };
   const LEVELS = { 1: ['🌱', 'Mới bắt đầu', 'Lâu rồi không tập'], 2: ['🌿', 'Thỉnh thoảng tập', 'Tuần 1–2 lần'], 3: ['🌳', 'Tập đều', 'Tuần từ 3 lần'] };
   const LIMITS = { knee: 'Đau gối', back: 'Đau lưng', wrist: 'Đau cổ tay' };
@@ -23,7 +24,8 @@
       <h2>Lịch thường ngày của bạn giống mẫu nào nhất?</h2>
       <div class="choices">${Object.entries(E.PRESETS).map(([k, p]) => radio('preset', k, D.preset, '🗓️', p.name, p.work.length ? p.work.length + ' ngày làm/tuần' : 'Không có giờ làm cố định')).join('')}</div>
       <p class="small mute">Bước sau bạn chỉnh lại giờ cho đúng với mình.</p>
-      ${nav(false, 'Tiếp →')}`;
+      ${nav(false, 'Tiếp →')}
+      ${NATIVE.isNative ? '' : '<p class="small" style="text-align:center;margin-top:16px">Dùng Android? <a href="tai-app/">Tải app để được nhắc giờ</a></p>'}`;
     if (step === 1) {
       const wd = [1, 2, 3, 4, 5, 6, 0].find(d => (E.PRESETS[D.preset].work || []).includes(d));
       const day = D.week[wd == null ? 1 : wd];
@@ -62,6 +64,7 @@
       if (step === 2) { D.goal = val('goal'); D.targetMin = +val('target'); }
       if (step === 3) {
         D.level = +val('level'); D.limits = vals('limits'); D.place = val('place');
+        if (window.NATIVE && window.NATIVE.isNative) { D.remind = true; window.NATIVE.askPermission(); }
         S().profile = D; S().onboarded = true; Store.save(); D = null; location.hash = '#/hom-nay'; toast('Đã xếp lịch xong! 🎉'); return;
       }
       step++; window.scrollTo(0, 0); render();
@@ -159,6 +162,7 @@
     $('#app').onkeydown = e => { if (e.key === 'Enter' && e.target.dataset.s) openSheet(e.target.dataset.s); };
     const now = document.querySelector('.tl-now, .tl-s.now'); if (now && sel === todayKey() && !routes['hom-nay']._scrolled) { routes['hom-nay']._scrolled = 1; now.scrollIntoView({ block: 'center' }); }
   };
+  window.A.openSheet = id => openSheet(id);
   function openSheet(id) {
     const key = id.split('@')[0], p = planFor(key), x = p.sessions.find(s => s.id === id); if (!x) return;
     const r = routine(x), st = S().log[id];
@@ -269,9 +273,10 @@
         ${check('micro', 1, pr.micro, 'Giải lao 3 phút khi làm lâu', 'Đứng dậy, giãn cổ vai')}
         ${check('windDown', 1, pr.windDown, 'Thư giãn trước khi ngủ', 'Hít thở, giãn lưng 5 phút')}
         ${check('voice', 1, pr.voice, 'Đọc tên bài khi tập', 'Dùng giọng đọc của máy')}
-        ${check('remind', 1, pr.remind, 'Thông báo khi tới giờ', 'Chỉ khi trang đang mở')}</div>
-      <div class="card"><h2 class="h3">📅 Nhắc giờ bằng lịch điện thoại</h2><p class="small mute">Cách nhắc chắc chắn nhất: tải lịch tập 7 ngày tới rồi mở file, điện thoại sẽ thêm vào ứng dụng Lịch và tự báo đúng giờ, kể cả khi không mở web.</p>
-        <button class="btn-ghost btn-block" data-a="ics">Tải lịch tập 7 ngày (.ics)</button></div>
+        ${check('remind', 1, pr.remind, 'Thông báo khi tới giờ', NATIVE.isNative ? 'Điện thoại tự báo, kể cả khi đóng app' : 'Chỉ khi trang đang mở')}</div>
+      ${NATIVE.isNative ? '' : `<div class="card"><h2 class="h3">📱 App cho điện thoại Android</h2><p class="small mute">Cài app để được nhắc đúng giờ kể cả khi tắt màn hình.</p><a class="btn btn-block" href="tai-app/">Tải app Android</a></div>`}
+      ${NATIVE.isNative ? '' : `<div class="card"><h2 class="h3">📅 Nhắc giờ bằng lịch điện thoại</h2><p class="small mute">Cách nhắc chắc chắn nhất: tải lịch tập 7 ngày tới rồi mở file, điện thoại sẽ thêm vào ứng dụng Lịch và tự báo đúng giờ, kể cả khi không mở web.</p>
+        <button class="btn-ghost btn-block" data-a="ics">Tải lịch tập 7 ngày (.ics)</button></div>`}
       <div class="card"><h2 class="h3">Dữ liệu</h2><p class="small mute">Mọi thứ chỉ lưu trên máy này, không gửi đi đâu. Đổi máy hoặc xoá dữ liệu trình duyệt sẽ mất.</p>
         <div class="row"><a class="btn btn-ghost grow" href="#/bat-dau" data-a="redo">Làm lại từ đầu</a><button class="btn-danger" data-a="reset">Xoá hết</button></div></div>
       <p class="small mute" style="text-align:center">Sức Khoẻ · lấy ý tưởng từ BFit</p>`;
@@ -287,7 +292,8 @@
       if (['micro', 'windDown', 'voice'].includes(n)) pr[n] = e.target.checked;
       if (n === 'remind') {
         pr.remind = e.target.checked;
-        if (pr.remind && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission().then(p => { if (p !== 'granted') toast('Trình duyệt chưa cho phép thông báo, app sẽ chỉ hiện nhắc trong trang.'); });
+        if (pr.remind && NATIVE.isNative) NATIVE.askPermission().then(ok => { if (!ok) { toast('Bạn chưa cho phép thông báo. Vào Cài đặt điện thoại → Ứng dụng → Sức Khoẻ → Thông báo để bật.', 5000); } NATIVE.resync(); });
+        else if (pr.remind && 'Notification' in window && Notification.permission === 'default') Notification.requestPermission().then(p => { if (p !== 'granted') toast('Trình duyệt chưa cho phép thông báo, app sẽ chỉ hiện nhắc trong trang.'); });
       }
       Store.save(); toast('Đã lưu');
     };

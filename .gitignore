@@ -1,2 +1,7 @@
 node_modules/
 *.log
+android/app/build/
+android/.gradle/
+*.keystore
+*.jks
+.secrets/

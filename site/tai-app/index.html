@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tải app Sức Khoẻ cho Android</title>
+<meta name="theme-color" content="#0f766e">
+<link rel="icon" href="../icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../fonts.css?v=3">
+<link rel="stylesheet" href="../styles.css?v=3">
+<style>
+  .logo{width:88px;height:88px;border-radius:22px;display:block;margin:8px auto 10px}
+  .c{text-align:center}
+  ol.st{padding-left:22px;margin:8px 0}ol.st li{margin:6px 0}
+  .qr{display:block;margin:10px auto;width:200px;height:200px;image-rendering:pixelated}
+  .only{display:none}.is-android .and,.is-ios .ios,.is-desk .desk{display:block}
+</style>
+</head>
+<body>
+<main id="app">
+  <img class="logo" src="../icon-192.png" alt="">
+  <h1 class="c">Sức Khoẻ</h1>
+  <p class="c mute">Tự tìm khoảng trống trong lịch, gợi ý bài tập 5–15 phút và nhắc đúng giờ.</p>
+
+  <section class="only and desk">
+    <a class="btn btn-block" id="dl" href="https://github.com/leesanhoon/tranh-thu-khoe/releases/latest/download/suc-khoe.apk">⬇ Tải app Android</a>
+    <p class="c small mute" id="ver">Bản mới nhất · khoảng 4 MB</p>
+    <div class="card">
+      <h2 class="h3">Cách cài (làm một lần)</h2>
+      <ol class="st small">
+        <li>Bấm <b>Tải app Android</b>, chờ tải xong rồi bấm <b>Mở</b>.</li>
+        <li>Nếu máy hỏi, bấm <b>Cài đặt</b> → bật <b>Cho phép từ nguồn này</b> → quay lại.</li>
+        <li>Nếu Google Play Protect cảnh báo "ứng dụng chưa xác định", bấm <b>Thông tin chi tiết</b> → <b>Vẫn cài đặt</b>. App này do nhà mình làm, không có trên cửa hàng nên máy mới cảnh báo.</li>
+        <li>Mở app, nhập lịch, và bấm <b>Cho phép</b> khi app xin gửi thông báo để được nhắc giờ tập.</li>
+      </ol>
+      <p class="small mute">Bản mới: tải và cài đè lên là được, dữ liệu vẫn giữ nguyên.</p>
+    </div>
+    <details class="help"><summary>Không thấy nhắc giờ?</summary>Vào Cài đặt điện thoại → Ứng dụng → Sức Khoẻ: bật <b>Thông báo</b>, và ở mục <b>Pin</b> chọn <b>Không hạn chế</b>. Một số máy Xiaomi, Oppo, Samsung chặn app chạy nền để tiết kiệm pin.</details>
+  </section>
+
+  <section class="only ios">
+    <div class="card"><h2 class="h3">Dùng trên iPhone</h2>
+      <p class="small">iPhone chưa có app riêng. Bạn dùng bản web, thêm ra màn hình chính để mở như app:</p>
+      <ol class="st small"><li>Mở <a href="../">tranhthu.tanninh.id.vn</a> bằng <b>Safari</b>.</li><li>Bấm nút <b>Chia sẻ</b> (ô vuông có mũi tên lên).</li><li>Chọn <b>Thêm vào MH chính</b>.</li></ol>
+      <a class="btn btn-block" href="../">Mở bản web</a></div>
+  </section>
+
+  <section class="only desk">
+    <div class="card c"><h2 class="h3">Quét mã bằng điện thoại để mở trang này</h2>
+      <img class="qr" id="qr" alt="Mã QR tới trang tải app"></div>
+  </section>
+
+  <p class="c small"><a href="../">← Về bản web</a></p>
+</main>
+<script>
+  const ua = navigator.userAgent, b = document.body;
+  b.classList.add(/Android/i.test(ua) ? 'is-android' : /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1) ? 'is-ios' : 'is-desk');
+  fetch('../version.json?' + Date.now()).then(r => r.ok ? r.json() : null).then(v => {
+    if (!v) return;
+    document.getElementById('ver').textContent = `Phiên bản ${v.version} · ${v.sizeMB} MB · cập nhật ${v.date}`;
+  }).catch(() => { });
+  document.getElementById('qr').src = 'qr.png';
+</script>
+</body>
+</html>

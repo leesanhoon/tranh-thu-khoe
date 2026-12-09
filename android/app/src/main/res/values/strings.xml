@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Sức Khoẻ</string>
+    <string name="title_activity_main">Sức Khoẻ</string>
+    <string name="package_name">vn.tanninh.suckhoe</string>
+    <string name="custom_url_scheme">vn.tanninh.suckhoe</string>
+</resources>

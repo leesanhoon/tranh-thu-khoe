@@ -140,7 +140,7 @@
   // ===== Nhắc giờ (khi trang đang mở) =====
   const notified = new Set();
   function checkReminders() {
-    const s = Store.s; if (!s.onboarded || !s.profile.remind) return;
+    const s = Store.s; if (!s.onboarded || !s.profile.remind || (window.NATIVE && window.NATIVE.isNative)) return;
     const keys = [todayKey(), addDays(todayKey(), -1)];
     for (const k of keys) {
       const p = planFor(k), n = nowOnAxis(p); if (n == null) continue;
@@ -199,5 +199,5 @@
   window.A = { Store, E, EX, $, esc, DOW, DOW_FULL, defaultProfile, todayKey, addDays, nowMin, nowOnAxis, axis, dayLabel, planFor, routine, mmss,
     toast, openPlayer, mark, icsFor, routes, render, stepInfo };
   window.addEventListener('DOMContentLoaded', render);
-  if ('serviceWorker' in navigator && location.protocol === 'https:') navigator.serviceWorker.register('sw.js').catch(() => { });
+  if ('serviceWorker' in navigator && location.protocol === 'https:' && !(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform())) navigator.serviceWorker.register('sw.js').catch(() => { });
 })();

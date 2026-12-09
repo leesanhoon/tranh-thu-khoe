@@ -1,0 +1,40 @@
+# Build file cài Android (APK đã ký) và đăng lên GitHub Release.
+# Chạy khi push tag app-v*  (vd: git tag app-v1.0.0 && git push --tags) hoặc bấm tay.
+name: android
+on:
+  push: { tags: ['app-v*'] }
+  workflow_dispatch: {}
+permissions: { contents: write }
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 24, cache: npm }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      - run: node test/engine.test.cjs
+      - run: npx cap sync android
+      - name: Build APK
+        env:
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          echo "${{ secrets.KEYSTORE_B64 }}" | base64 -d > $RUNNER_TEMP/ks.p12
+          export KEYSTORE_FILE=$RUNNER_TEMP/ks.p12
+          export VERSION_NAME=$(node -p "require('./package.json').version")
+          export VERSION_CODE=$(node -p "require('./package.json').versionCode || 1")
+          cd android && chmod +x gradlew && ./gradlew --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk $GITHUB_WORKSPACE/suc-khoe.apk
+          $ANDROID_HOME/build-tools/$(ls $ANDROID_HOME/build-tools | sort -V | tail -1)/apksigner verify --print-certs $GITHUB_WORKSPACE/suc-khoe.apk | head -3
+      - name: Release
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V=$(node -p "require('./package.json').version")
+          TAG=app-v$V
+          gh release view $TAG >/dev/null 2>&1 || gh release create $TAG --title "Sức Khoẻ $V (Android)" --notes "File cài Android cho Sức Khoẻ $V."
+          gh release upload $TAG suc-khoe.apk --clobber
+      - uses: actions/upload-artifact@v4
+        with: { name: suc-khoe-apk, path: suc-khoe.apk }

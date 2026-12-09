@@ -1,0 +1,9 @@
+{
+  "appId": "vn.tanninh.suckhoe",
+  "appName": "Sức Khoẻ",
+  "webDir": "site",
+  "android": { "backgroundColor": "#f4f7f6" },
+  "plugins": {
+    "LocalNotifications": { "smallIcon": "ic_stat_notify", "iconColor": "#0f766e" }
+  }
+}
