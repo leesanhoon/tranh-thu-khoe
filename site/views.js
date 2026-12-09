@@ -142,7 +142,7 @@
     return `<div class="row"><div class="grow"><p class="mute small" style="margin:0">${pr.name ? 'Chào ' + esc(pr.name) + ' 👋' : 'Tranh Thủ Khoẻ'}</p><h1>${dayLabel(sel)}</h1></div></div>
       <div class="daybar">${bar}</div>
       <div class="card hero"><div class="row"><div class="ring" style="--p:${pct}"><b>${pct}%</b></div><div class="grow">
-        <h3>${done >= pr.targetMin ? 'Đạt mục tiêu rồi! 🎉' : `Đã tập ${done}/${pr.targetMin} phút`}</h3>
+        <h2>${done >= pr.targetMin ? 'Đạt mục tiêu rồi! 🎉' : `Đã tập ${done}/${pr.targetMin} phút`}</h2>
         <p class="mute small">Ngày này bạn có ${Math.round(p.freeMin / 60 * 10) / 10} giờ trống. App chia ${p.mainMin} phút thành ${p.sessions.filter(x => x.type === 'main' || x.type === 'walk').length} buổi ngắn.</p></div></div>
         ${next ? `<button class="btn-block" style="margin-top:12px;background:#fff;color:#0f766e" data-s="${next.id}">${n != null && n >= axis(p, next.start) ? '▶ Tập ngay' : 'Buổi tới: ' + next.start} · ${esc(next.title)} (${next.dur}′)</button>` : ''}
       </div>
@@ -249,9 +249,9 @@
     const met = last7.filter(k => (byDay[k] || 0) >= pr.targetMin).length;
     return `<h1>Tiến độ</h1>
       <div class="stats"><div><b>🔥 ${streak}</b><span class="small mute">ngày liên tiếp</span></div><div><b>${wk}′</b><span class="small mute">7 ngày qua</span></div><div><b>${total}</b><span class="small mute">buổi đã tập</span></div></div>
-      <div class="card"><h3>7 ngày gần đây</h3><p class="small mute">Đạt mục tiêu ${pr.targetMin} phút: ${met}/7 ngày</p>
+      <div class="card"><h2 class="h3">7 ngày gần đây</h2><p class="small mute">Đạt mục tiêu ${pr.targetMin} phút: ${met}/7 ngày</p>
         <div class="bars">${last7.map(k => { const v = byDay[k] || 0; return `<div><span>${v || ''}</span><i class="${v >= pr.targetMin ? 'full' : ''}" style="height:${Math.round(v / mx * 85)}%"></i>${DOW[E.parseKey(k).getDay()]}</div>`; }).join('')}</div></div>
-      <div class="card"><h3>Gợi ý</h3><p class="small">${streak >= 3 ? 'Bạn đang giữ nhịp rất tốt. Giữ vậy thêm vài ngày nữa thì việc vận động sẽ thành thói quen.' : total ? 'Không cần tập dài. Chỉ cần giữ ít nhất một buổi 5 phút mỗi ngày để không đứt chuỗi.' : 'Chưa có buổi nào. Mở tab Hôm nay và bấm vào một buổi để bắt đầu, chỉ 5 phút thôi.'}</p></div>`;
+      <div class="card"><h2 class="h3">Gợi ý</h2><p class="small">${streak >= 3 ? 'Bạn đang giữ nhịp rất tốt. Giữ vậy thêm vài ngày nữa thì việc vận động sẽ thành thói quen.' : total ? 'Không cần tập dài. Chỉ cần giữ ít nhất một buổi 5 phút mỗi ngày để không đứt chuỗi.' : 'Chưa có buổi nào. Mở tab Hôm nay và bấm vào một buổi để bắt đầu, chỉ 5 phút thôi.'}</p></div>`;
   };
 
   // ===================== CÀI ĐẶT =====================
@@ -270,9 +270,9 @@
         ${check('windDown', 1, pr.windDown, 'Thư giãn trước khi ngủ', 'Hít thở, giãn lưng 5 phút')}
         ${check('voice', 1, pr.voice, 'Đọc tên bài khi tập', 'Dùng giọng đọc của máy')}
         ${check('remind', 1, pr.remind, 'Thông báo khi tới giờ', 'Chỉ khi trang đang mở')}</div>
-      <div class="card"><h3>📅 Nhắc giờ bằng lịch điện thoại</h3><p class="small mute">Cách nhắc chắc chắn nhất: tải lịch tập 7 ngày tới rồi mở file, điện thoại sẽ thêm vào ứng dụng Lịch và tự báo đúng giờ, kể cả khi không mở web.</p>
+      <div class="card"><h2 class="h3">📅 Nhắc giờ bằng lịch điện thoại</h2><p class="small mute">Cách nhắc chắc chắn nhất: tải lịch tập 7 ngày tới rồi mở file, điện thoại sẽ thêm vào ứng dụng Lịch và tự báo đúng giờ, kể cả khi không mở web.</p>
         <button class="btn-ghost btn-block" data-a="ics">Tải lịch tập 7 ngày (.ics)</button></div>
-      <div class="card"><h3>Dữ liệu</h3><p class="small mute">Mọi thứ chỉ lưu trên máy này, không gửi đi đâu. Đổi máy hoặc xoá dữ liệu trình duyệt sẽ mất.</p>
+      <div class="card"><h2 class="h3">Dữ liệu</h2><p class="small mute">Mọi thứ chỉ lưu trên máy này, không gửi đi đâu. Đổi máy hoặc xoá dữ liệu trình duyệt sẽ mất.</p>
         <div class="row"><a class="btn btn-ghost grow" href="#/bat-dau" data-a="redo">Làm lại từ đầu</a><button class="btn-danger" data-a="reset">Xoá hết</button></div></div>
       <p class="small mute" style="text-align:center">Tranh Thủ Khoẻ · lấy ý tưởng từ BFit</p>`;
   };

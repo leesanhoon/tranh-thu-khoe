@@ -67,7 +67,7 @@ const setT = async (w, name, h, m) => { const s = w.locator(`[data-tp=${name}] s
   for (let i = 0; i < 60 && await p.locator('#player').count(); i++) await p.click('[data-a=next]');
   ok(await p.locator('#player').count() === 0, 'Bỏ qua tới hết → kết thúc');
   ok(await p.locator('.tl-s.done').count() === 1, 'Buổi được đánh dấu Xong');
-  ok(/Đã tập \d+\/30 phút/.test(await p.locator('.hero h3').innerText()), 'Vòng tiến độ cập nhật');
+  ok(/Đã tập \d+\/30 phút/.test(await p.locator('.hero h2').innerText()), 'Vòng tiến độ cập nhật');
   // Ngày đặc biệt
   await p.locator('.daybar button').nth(2).click();
   await p.click('text=Ngày này có việc khác?');

@@ -1,6 +1,6 @@
 // Lưu sẵn để mở được khi mất mạng. Đổi VER mỗi lần phát hành.
-const VER = 'tt-1';
-const FILES = ['./', 'index.html', 'styles.css?v=1', 'fonts.css?v=1', 'exercises.js?v=1', 'engine.js?v=1', 'app.js?v=1', 'views.js?v=1', 'icon.svg', 'icon-192.png', 'manifest.webmanifest'];
+const VER = 'tt-2';
+const FILES = ['./', 'index.html', 'styles.css?v=2', 'fonts.css?v=2', 'exercises.js?v=2', 'engine.js?v=2', 'app.js?v=2', 'views.js?v=2', 'icon.svg', 'icon-192.png', 'manifest.webmanifest'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(VER).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== VER).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {
