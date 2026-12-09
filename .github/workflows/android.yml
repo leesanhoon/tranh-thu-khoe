@@ -14,7 +14,12 @@ jobs:
         with: { node-version: 24, cache: npm }
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 21 }
-      - uses: android-actions/setup-android@v3
+      - name: Android SDK (có sẵn trên runner)
+        run: |
+          echo "ANDROID_HOME=$ANDROID_SDK_ROOT" >> $GITHUB_ENV
+          SM=$(ls -d $ANDROID_SDK_ROOT/cmdline-tools/*/bin | sort -V | tail -1)/sdkmanager
+          yes | $SM --licenses >/dev/null || true
+          $SM "platforms;android-37" "build-tools;37.0.0" >/dev/null || $SM --list | grep -E "platforms;android-3|build-tools;3" | tail -6
       - run: npm ci
       - run: node test/engine.test.cjs
       - run: npx cap sync android
